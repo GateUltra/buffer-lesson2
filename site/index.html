@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silicon Studio</title>
+  <script>document.documentElement.dataset.mode = new URLSearchParams(location.search).has('render') ? 'film' : 'studio';</script>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="cues.js"></script><script defer src="lesson.js"></script><script defer src="mentor-lines.js"></script>
+  <script type="module" src="studio.js"></script>
+</head>
+<body>
+  <svg class="symbol-bank" aria-hidden="true"><defs>
+    <symbol id="studio-logo" viewBox="0 0 36 36"><rect x="1" y="1" width="34" height="34" rx="9" fill="currentColor"/><g fill="none" stroke="#fff9dd" stroke-width="2.5" stroke-linecap="round"><path d="M9 10v6h18v-6M18 16v11m-6-4v4h12v-4"/></g><g fill="#ffd15b"><circle cx="9" cy="9" r="2.1"/><circle cx="27" cy="9" r="2.1"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zm7 0h4v14h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="m5 14 3 4c1 2 3 3 5 3h1c4 0 6-3 6-6v-4c0-2-3-2-3 0V9c0-2-3-2-3 0V7c0-2-3-2-3 0V4c0-2-3-2-3 0v11l-1-2c-2-2-4-1-2 1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="m9 4-5 5 5 5M5 9h8a6 6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs></svg>
+  <div id="studio">
+    <header><div class="top shell"><a href="#watch" class="brand"><svg><use href="#studio-logo"/></svg>Silicon Studio</a>
+      <nav><a href="#watch" data-t="watch"></a><a href="#practice" data-t="practice"></a><a href="#notes" data-t="notes"></a></nav>
+      <div class="language" aria-label="Language"><button id="english" lang="en">EN</button><button id="chinese" lang="zh-CN">中文</button></div>
+    </div></header>
+    <main class="shell">
+      <section id="watch">
+        <div class="eyebrow" id="series"></div><h1 id="courseTitle"></h1><p id="subtitle"></p>
+        <div class="desk">
+          <div class="player">
+            <div class="boardHeader"><div><div class="eyebrow" id="sceneChapter"></div><h2 id="sceneTitle"></h2></div><span class="boardMode" id="modeTag"></span><button id="zoomBoard" aria-pressed="false">⤢</button></div>
+            <div class="diagram"><svg id="board" viewBox="0 0 900 490" role="group"></svg></div>
+            <div class="stageGuide">
+              <svg class="stageRig" id="portrait" viewBox="-55 -6 345 273" aria-hidden="true"></svg>
+              <figure class="castArt" id="studioArt" aria-hidden="true" hidden></figure>
+              <div class="stageWords">
+                <div class="guideIdentity">
+                  <span class="speakerKicker" id="guideKicker"></span><strong class="speakerName" id="guideName"></strong><span class="visuallyHidden" id="guideRole"></span>
+                  <span class="guideFocus" id="guideFocus"></span>
+                </div>
+                <p id="guideLine"></p>
+                <p class="spokenLine" id="captionBox" aria-live="off"></p>
+                <div id="guideFeedback" hidden>
+                  <b class="visuallyHidden" id="mentorLabel"></b><span class="spokenLine" id="feedbackText"></span>
+                  <button id="readFeedback" class="textButton"></button>
+                  <button id="mentorStep" type="button" aria-pressed="false" aria-controls="board" hidden></button>
+                </div>
+              </div>
+            </div>
+            <p class="error" id="castError" role="status" hidden></p>
+            <div id="labPanel" hidden><div id="controlList"></div><div class="challenge"><span id="challengeText"></span><button id="checkModel"></button><span id="challengeResult" role="status"></span></div></div>
+            <div class="transport"><button id="play" class="primary"></button><span id="clock"></span><input type="range" id="timeline" min="0" max="1" step="0.01" value="0"><button id="take" class="take"></button></div>
+            <div class="settings"><label><span data-t="voice"></span><select id="voice"></select></label><label><span data-t="captions"></span><select id="captions"></select></label><label><span data-t="speed"></span><select id="speed"><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option><option>2×</option></select></label><button id="mute"></button></div>
+            <p class="error" id="mediaError" role="status" hidden></p>
+          </div>
+          <aside>
+            <div class="chapters"><h2 data-t="chapters"></h2><div id="chapterList"></div></div></aside>
+        </div>
+      </section>
+      <section id="practice" class="below"><div class="sectionHead"><div class="eyebrow" data-t="apply"></div><h2 data-t="practice"></h2></div>
+        <div class="labPrompt"><div><h3 data-t="designChallenge"></h3><p id="practicePrompt"></p></div><button id="startChallenge" class="primary"></button></div>
+        <div id="questions"></div>
+      </section>
+      <section id="notes" class="below"><div class="sectionHead"><h2 data-t="notes"></h2></div><details id="castNotes" hidden><summary data-t="castNotes"></summary><div id="castBios"></div></details><details><summary data-t="script"></summary><div id="transcript"></div></details><details><summary data-t="sources"></summary><p id="modelNote"></p><ul id="sourceList"></ul></details><p class="download"><a id="presentLink" href="media/lesson-present.mp4" download hidden></a><span class="presentDivider"> · </span><a id="filmLink" href="media/lesson.mp4" download></a><span> · </span><a href="art/CREDITS.md" data-t="credits"></a></p></section>
+    </main><footer class="shell">Silicon Studio <span id="footerName"></span></footer>
+  </div>
+  <div id="film"><div class="filmTop"><span class="brand"><svg><use href="#studio-logo"/></svg>Silicon Studio</span><b id="filmSeries"></b></div>
+    <div class="filmHeading"><span id="filmChapter" class="eyebrow"></span><h1 id="filmTitle"></h1></div>
+    <div class="filmBody">
+      <div class="diagram"><svg id="filmBoard" viewBox="0 0 900 490"></svg></div>
+      <div class="filmGuide stageGuide">
+        <div class="stageWords">
+          <div class="filmIdentity guideIdentity" hidden>
+            <span class="speakerKicker" id="filmKicker"></span><strong class="speakerName" id="filmName"></strong><span class="visuallyHidden" id="filmRole"></span>
+            <span class="guideFocus" id="filmFocus"></span>
+          </div>
+          <p id="filmNote"></p>
+          <p class="spokenLine" id="filmCaption"></p>
+        </div>
+        <svg class="stageRig" id="filmPortrait" viewBox="-65 -5 365 475" aria-hidden="true"></svg>
+        <figure class="castArt" id="filmArt" aria-hidden="true" hidden></figure>
+      </div>
+    </div>
+    <div class="filmFoot"><span id="filmCourse"></span><div class="filmRail"><i id="filmProgress"></i></div><span id="filmPosition"></span></div>
+  </div>
+  <noscript>Please enable JavaScript to run the interactive lesson.</noscript>
+</body>
+</html>

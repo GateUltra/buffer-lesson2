@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.400
+Two wires leave the same node on a chip and travel the same distance.
+
+00:00:05.400 --> 00:00:08.500
+Would you expect their delays to match?
+
+00:00:08.500 --> 00:00:13.300
+Follow the fork on the workbench and keep your guess for later.
+
+00:00:13.300 --> 00:00:20.612
+Before we can decide where a buffer might help, we need a way to price a single piece of wire.
+
+00:00:20.612 --> 00:00:26.662
+We will use the three edges of a tiny net and check every number as we go.
+
+00:00:27.052 --> 00:00:32.102
+The driver on the left sends a signal along the trunk to sink zero.
+
+00:00:32.102 --> 00:00:38.564
+Sink zero also marks the point where the net branches towards sinks one and two.
+
+00:00:38.564 --> 00:00:45.165
+The trunk is edge zero, and the lower and upper branches are edges one and two.
+
+00:00:45.165 --> 00:00:48.064
+Select just the lower branch.
+
+00:00:48.064 --> 00:00:55.427
+For this measurement the clock starts at its near end, so the trunk is outside our calculation.
+
+00:00:55.828 --> 00:01:01.016
+The lower sink is four columns to the right and two rows below the fork.
+
+00:01:01.016 --> 00:01:05.728
+Our routing model allows horizontal and vertical travel.
+
+00:01:05.728 --> 00:01:12.403
+Count four steps across and two steps down to get six units of Manhattan length.
+
+00:01:12.403 --> 00:01:17.728
+Traveling down first and then across gives exactly the same sum.
+
+00:01:17.728 --> 00:01:25.041
+A ruler placed diagonally between the pins would measure a shortcut that this routing model cannot take.
+
+00:01:25.444 --> 00:01:30.881
+Oliver Heaviside studied how signals travel along a telegraph line.
+
+00:01:30.881 --> 00:01:36.706
+To see why position matters, zoom in on one tile of our chip wire.
+
+00:01:36.706 --> 00:01:40.344
+Its resistance limits current along the wire.
+
+00:01:40.344 --> 00:01:47.782
+Its capacitance tells us how much charge is needed to change its voltage relative to its surroundings.
+
+00:01:47.782 --> 00:01:53.956
+Join two identical tiles and the second adds both resistance and capacitance.
+
+00:01:53.956 --> 00:01:57.306
+Follow the repeated symbols down the strip.
+
+00:01:57.700 --> 00:02:05.038
+The course gives us one resistance unit and one capacitance unit for each grid unit of wire.
+
+00:02:05.038 --> 00:02:07.800
+Switch to the four unit trunk.
+
+00:02:07.800 --> 00:02:15.400
+Multiplying each rate by four gives a total resistance of four and a wire capacitance of four.
+
+00:02:15.400 --> 00:02:20.275
+Select the six unit branch and both totals become six.
+
+00:02:20.275 --> 00:02:28.225
+The material settings stayed fixed while the selected length changed, which is what makes this a fair comparison.
+
+00:02:28.636 --> 00:02:35.286
+Suppose the same six unit route uses a wire with twice the resistance per unit length.
+
+00:02:35.286 --> 00:02:41.086
+Keep the capacitance rate fixed and predict the two readings before they settle.
+
+00:02:41.086 --> 00:02:47.448
+The resistance rises from six to twelve while the wire capacitance stays at six.
+
+00:02:47.448 --> 00:02:51.348
+This is a useful way to read a parameter table.
+
+00:02:51.348 --> 00:02:58.211
+A rate belongs to the wire technology, while the total also depends on the chosen geometry.
+
+00:02:58.612 --> 00:03:04.237
+Return both rates to one and look along the wire from its near end.
+
+00:03:04.237 --> 00:03:10.024
+Charge stored close to that end passes through very little wire resistance.
+
+00:03:10.024 --> 00:03:15.262
+Charge stored near the far end passes through almost all of it.
+
+00:03:15.262 --> 00:03:25.437
+For a uniform wire, averaging those paths gives a self delay contribution equal to the total resistance times half the wire capacitance.
+
+00:03:25.437 --> 00:03:29.362
+This is the first part of our Elmore estimate.
+
+00:03:29.764 --> 00:03:33.626
+Now attach the receiving pin at the far end.
+
+00:03:33.626 --> 00:03:38.752
+All of its charging current travels through the entire wire resistance.
+
+00:03:38.752 --> 00:03:44.364
+Its contribution is therefore resistance times the full terminal capacitance.
+
+00:03:44.364 --> 00:03:50.089
+For edge one, the wire term is six times three, or eighteen.
+
+00:03:50.089 --> 00:03:59.951
+The receiving pin contributes six times one and a half, or nine, so the isolated edge has an estimated delay of twenty seven.
+
+00:04:00.340 --> 00:04:03.853
+Compare the two branches from the opening question.
+
+00:04:03.853 --> 00:04:09.390
+Both have length six, so both have a wire term of eighteen.
+
+00:04:09.390 --> 00:04:17.153
+The upper pin has a load of one point two, which contributes only seven point two more time units.
+
+00:04:17.153 --> 00:04:22.952
+Its estimate is twenty five point two against twenty seven on the lower branch.
+
+00:04:22.952 --> 00:04:29.215
+The difference comes entirely from the two receivers attached to otherwise equal wires.
+
+00:04:29.620 --> 00:04:37.182
+Lord Kelvin predicted that delay in a uniform telegraph cable would grow with the square of its length.
+
+00:04:37.182 --> 00:04:42.958
+Try that prediction on the wire term here, keeping the pin load at one.
+
+00:04:42.958 --> 00:04:50.558
+Stretch the lower branch from four to eight and both wire resistance and wire capacitance double.
+
+00:04:50.558 --> 00:04:55.420
+Their product makes the wire term grow from eight to thirty two.
+
+00:04:55.420 --> 00:05:02.808
+The load term only doubles, from four to eight, because the same receiver is still attached.
+
+00:05:03.196 --> 00:05:06.984
+Our two total delays are twelve and forty.
+
+00:05:06.984 --> 00:05:16.221
+Doubling length multiplied the wire term by four and the load term by two, so the total sits between those two scaling rules.
+
+00:05:16.221 --> 00:05:21.334
+Drag the marker halfway back and read the two contributions again.
+
+00:05:21.334 --> 00:05:27.271
+The straight part grows with length and the curved part grows with its square.
+
+00:05:27.271 --> 00:05:33.184
+This is why a long route deserves a second look before a buffering decision.
+
+00:05:33.580 --> 00:05:40.555
+Restore the lower pin to its course load of one and a half and use the original unit rates.
+
+00:05:40.555 --> 00:05:45.818
+Your design may spend at most twenty time units on this edge.
+
+00:05:45.818 --> 00:05:51.618
+Move the lower receiver to find the longest whole grid route that meets the budget.
+
+00:05:51.618 --> 00:05:55.555
+Try two different squares on the same length contour.
+
+00:05:55.555 --> 00:06:02.130
+If both routes have the same length, this model assigns them the same electrical cost.
+
+00:06:02.524 --> 00:06:06.786
+You can now check a wire estimate from the drawing alone.
+
+00:06:06.786 --> 00:06:14.162
+Count the grid steps, multiply by each material rate, then add the wire and load terms.
+
+00:06:14.162 --> 00:06:19.349
+Our estimate covers one uniform wire with an ideal source.
+
+00:06:19.349 --> 00:06:30.112
+Splitting a long wire into shorter driven sections reduces the quadratic wire contribution, but each buffer adds its own delay and input load.
+
+00:06:30.112 --> 00:06:36.586
+Keep this single-edge result as a baseline when you later compare buffered designs.

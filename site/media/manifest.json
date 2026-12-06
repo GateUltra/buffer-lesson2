@@ -1,0 +1,135 @@
+{
+  "tracks": [
+    {
+      "id": "gb",
+      "lang": "en",
+      "label": "British English · Thomas",
+      "voice": "en-GB-ThomasNeural",
+      "src": "media/narration-gb.mp3",
+      "durations": [
+        24.387291666666666,
+        26.531958333333332,
+        27.155333333333335,
+        30.520333333333333,
+        28.05075,
+        27.942458333333335,
+        28.404625,
+        29.028,
+        27.263666666666666,
+        29.73325,
+        27.942458333333335,
+        26.830416666666668,
+        30.877291666666668
+      ],
+      "duration": 364.6678333333333,
+      "captions": {
+        "en": "media/captions-gb-en.vtt",
+        "zh": "media/captions-gb-zh.vtt"
+      },
+      "sourceVoiceDuration": 323.208,
+      "tempo": 0.88459074
+    },
+    {
+      "id": "us",
+      "lang": "en",
+      "label": "American English · Guy",
+      "voice": "en-US-GuyNeural",
+      "src": "media/narration-us.mp3",
+      "durations": [
+        24.213833333333334,
+        25.971166666666665,
+        27.451208333333334,
+        31.016625,
+        28.73925,
+        28.520583333333335,
+        27.917875,
+        28.576583333333332,
+        27.040541666666666,
+        29.50725,
+        27.669875,
+        26.984541666666665,
+        31.051291666666668
+      ],
+      "duration": 364.660625,
+      "captions": {
+        "en": "media/captions-us-en.vtt",
+        "zh": "media/captions-us-zh.vtt"
+      },
+      "sourceVoiceDuration": 319.728,
+      "tempo": 0.87498067
+    },
+    {
+      "id": "in",
+      "lang": "en",
+      "label": "Indian English · Prabhat",
+      "voice": "en-IN-PrabhatNeural",
+      "src": "media/narration-in.mp3",
+      "durations": [
+        26.952,
+        28.776,
+        29.616,
+        32.256,
+        30.936,
+        29.976,
+        31.152,
+        30.576,
+        29.28,
+        33.576,
+        30.384,
+        28.944,
+        34.224
+      ],
+      "duration": 396.648,
+      "captions": {
+        "en": "media/captions-in-en.vtt",
+        "zh": "media/captions-in-zh.vtt"
+      },
+      "sourceVoiceDuration": 396.648,
+      "tempo": 1
+    },
+    {
+      "id": "zh",
+      "lang": "zh",
+      "label": "普通话 · 云希",
+      "voice": "zh-CN-YunxiNeural",
+      "src": "media/narration-zh.mp3",
+      "durations": [
+        24.936,
+        26.184,
+        27.12,
+        30.936,
+        25.488,
+        28.44,
+        28.248,
+        27.168,
+        27.36,
+        30.552,
+        30.672,
+        26.328,
+        31.944
+      ],
+      "duration": 365.376,
+      "captions": {
+        "en": "media/captions-zh-en.vtt",
+        "zh": "media/captions-zh-zh.vtt"
+      },
+      "sourceVoiceDuration": 365.376,
+      "tempo": 1
+    }
+  ],
+  "cueIds": [
+    "fork",
+    "net",
+    "distance",
+    "tiles",
+    "coefficients",
+    "metal",
+    "self",
+    "terminal",
+    "siblings",
+    "sweep",
+    "trend",
+    "budget",
+    "handoff"
+  ]
+}
