@@ -1,5 +1,7 @@
 # Buffer Insertion 02 · Wire R/C model
 
+[进入中文课堂](https://gateultra.github.io/buffer-lesson2/?lang=zh) · [Open the English lesson](https://gateultra.github.io/buffer-lesson2/?lang=en)
+
 [教师任务 #54](https://github.com/yongfu-li/eda-learning/issues/54) 对应缓冲器插入第二课。老师的小网络有两条一样长的分支，为什么估算延迟分别为 27 和 25.2？课程从数格子开始，逐步分开导线电阻、导线电容和末端负载。
 
 ## 打开课堂
